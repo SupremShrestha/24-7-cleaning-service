@@ -26,5 +26,56 @@
   },
   "footer": {
     "rights": "All rights reserved."
+  },
+  "book": {
+    "title": "Request a booking",
+    "intro": "Fill in the details below. This is a request, not a confirmed appointment. We will contact you to confirm.",
+    "loading": "Loading…",
+    "loadError": "We could not load the form. Please check your connection and refresh the page.",
+    "service": "Service",
+    "selectService": "Select a service",
+    "name": "Your name",
+    "phone": "Phone number",
+    "phoneHelp": "e.g. 98XXXXXXXX",
+    "email": "Email",
+    "optional": "(optional)",
+    "municipality": "Area",
+    "selectMunicipality": "Select your area",
+    "address": "Street address / tole",
+    "landmark": "Nearby landmark",
+    "date": "Preferred date",
+    "timeSlot": "Preferred time",
+    "selectTime": "Select a time",
+    "notes": "Anything else we should know?",
+    "submit": "Send request",
+    "submitting": "Sending…",
+    "fixErrors": "Please check the highlighted fields.",
+    "successTitle": "Request received",
+    "successRef": "Your reference number",
+    "successText": "Please save this number. We will call you on {{phone}} to confirm your appointment.",
+    "backHome": "Back to home",
+    "another": "Make another request"
+  },
+  "timeSlots": {
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "evening": "Evening"
+  },
+  "errors": {
+    "required": "This field is required.",
+    "invalid_phone": "Enter a valid Nepali phone number, e.g. 98XXXXXXXX.",
+    "invalid_email": "Enter a valid email address.",
+    "too_long": "This is too long.",
+    "too_short": "This is too short.",
+    "invalid_choice": "Please choose a valid option.",
+    "invalid_date": "Choose a valid date.",
+    "date_in_past": "The date cannot be in the past.",
+    "date_too_far": "Please choose a date within the next 90 days.",
+    "captcha_required": "Please complete the verification check.",
+    "captcha_failed": "Verification failed. Please try again.",
+    "too_many_requests": "Too many requests from this number. Please call us instead.",
+    "invalid_request": "Something went wrong with the request. Please try again.",
+    "network": "Could not reach the server. Check your connection and try again.",
+    "server": "Something went wrong on our side. Please try again shortly."
   }
 }
