@@ -1,0 +1,30 @@
+{
+  "brand": "24/7 All in One Cleaning Service Nepal",
+  "nav": {
+    "home": "Home",
+    "how": "How it works",
+    "contact": "Contact",
+    "book": "Book now"
+  },
+  "hero": {
+    "title": "Spotless homes and offices across Kathmandu Valley",
+    "subtitle": "Residential and commercial cleaning by a trained team. Send a request online and we will confirm your appointment.",
+    "cta": "Request a booking"
+  },
+  "how": {
+    "title": "How it works",
+    "step1Title": "Send a request",
+    "step1Text": "Choose a service and tell us your address and preferred date and time.",
+    "step2Title": "We confirm",
+    "step2Text": "Our team checks availability and confirms or suggests a change.",
+    "step3Title": "We clean",
+    "step3Text": "Our staff arrive at the agreed time and complete the job."
+  },
+  "contact": {
+    "title": "Contact us",
+    "placeholder": "Our phone, WhatsApp and address will appear here soon."
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  }
+}
