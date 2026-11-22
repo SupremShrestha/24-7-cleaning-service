@@ -2,6 +2,7 @@
   "brand": "24/7 All in One Cleaning Service Nepal",
   "nav": {
     "home": "Home",
+    "services": "Services",
     "how": "How it works",
     "contact": "Contact",
     "book": "Book now"
@@ -9,7 +10,15 @@
   "hero": {
     "title": "Spotless homes and offices across Kathmandu Valley",
     "subtitle": "Residential and commercial cleaning by a trained team. Send a request online and we will confirm your appointment.",
-    "cta": "Request a booking"
+    "cta": "Request a booking",
+    "call": "Call {{phone}}"
+  },
+  "services": {
+    "title": "Our services",
+    "subtitle": "Choose a service and send a request. We will confirm the details with you.",
+    "from": "From NPR {{price}}",
+    "book": "Book this service",
+    "loadError": "We could not load our services right now. Please refresh the page."
   },
   "how": {
     "title": "How it works",
@@ -22,10 +31,27 @@
   },
   "contact": {
     "title": "Contact us",
-    "placeholder": "Our phone, WhatsApp and address will appear here soon."
+    "placeholder": "Our phone, WhatsApp and address will appear here soon.",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "address": "Address",
+    "hours": "Opening hours",
+    "social": "Follow us",
+    "chatWhatsapp": "Chat on WhatsApp",
+    "mapTitle": "Map showing our location"
   },
   "footer": {
+    "tagline": "Home and office cleaning across Kathmandu Valley.",
+    "links": "Quick links",
+    "contactUs": "Contact",
     "rights": "All rights reserved."
+  },
+  "meta": {
+    "homeTitle": "24/7 All in One Cleaning Service Nepal | Home and Office Cleaning in Kathmandu Valley",
+    "homeDescription": "Home, office and deep cleaning in Kathmandu Valley. Send a booking request online and we will confirm your appointment.",
+    "bookTitle": "Request a booking | 24/7 All in One Cleaning Service Nepal",
+    "bookDescription": "Request a cleaning appointment in Kathmandu Valley. Choose a service, date and time and we will confirm by phone."
   },
   "book": {
     "title": "Request a booking",

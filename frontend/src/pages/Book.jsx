@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Turnstile from "../components/Turnstile.jsx";
+import usePageMeta from "../usePageMeta.js";
 import { getJson, postJson } from "../api.js";
 
 const TIME_SLOTS = ["morning", "afternoon", "evening"];
@@ -56,6 +57,10 @@ function Field({ label, htmlFor, optional, error, children }) {
 export default function Book() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language === "ne" ? "ne" : "en";
+  const [searchParams] = useSearchParams();
+  const wantedService = searchParams.get("service");
+
+  usePageMeta(t("meta.bookTitle"), t("meta.bookDescription"));
 
   const [services, setServices] = useState([]);
   const [areas, setAreas] = useState([]);
@@ -76,6 +81,10 @@ export default function Book() {
         if (cancelled) return;
         setServices(s);
         setAreas(m);
+        // Preselect the service when arriving from a "Book this service" button
+        if (wantedService && s.some((service) => service.slug === wantedService)) {
+          setForm((f) => ({ ...f, service_slug: wantedService }));
+        }
       })
       .catch(() => {
         if (!cancelled) setLoadFailed(true);
@@ -86,7 +95,7 @@ export default function Book() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [wantedService]);
 
   function handleChange(e) {
     const { name, value } = e.target;

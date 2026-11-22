@@ -1,6 +1,7 @@
 import { Outlet, Route, Routes } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
+import WhatsAppButton from "./components/WhatsAppButton.jsx";
 import AdminLayout from "./components/AdminLayout.jsx";
 import Home from "./pages/Home.jsx";
 import Book from "./pages/Book.jsx";
@@ -16,6 +17,7 @@ function PublicLayout() {
         <Outlet />
       </div>
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }
