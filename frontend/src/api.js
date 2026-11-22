@@ -8,10 +8,11 @@ export class ApiError extends Error {
   }
 }
 
-async function request(path, options) {
+async function request(path, options = {}) {
   let res;
   try {
-    res = await fetch(BASE + path, options);
+    // credentials: "include" sends the admin login cookie
+    res = await fetch(BASE + path, { credentials: "include", ...options });
   } catch {
     throw new ApiError(0, { _form: "network" });
   }
@@ -29,14 +30,22 @@ async function request(path, options) {
   return data;
 }
 
+function sendJson(method, path, body) {
+  return request(path, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
 export function getJson(path) {
   return request(path);
 }
 
 export function postJson(path, body) {
-  return request(path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
+  return sendJson("POST", path, body);
+}
+
+export function patchJson(path, body) {
+  return sendJson("PATCH", path, body);
 }
