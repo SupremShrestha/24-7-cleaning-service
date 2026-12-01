@@ -12,6 +12,7 @@ from .routes.bookings import bp as bookings_bp
 from .routes.health import bp as health_bp
 from .routes.municipalities import bp as municipalities_bp
 from .routes.services import bp as services_bp
+from .spa import register_frontend
 
 
 def create_app():
@@ -59,11 +60,24 @@ def create_app():
         supports_credentials=True,
     )
 
+    @app.after_request
+    def add_security_headers(response):
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+        return response
+
     app.register_blueprint(health_bp, url_prefix="/api")
     app.register_blueprint(services_bp, url_prefix="/api")
     app.register_blueprint(municipalities_bp, url_prefix="/api")
     app.register_blueprint(bookings_bp, url_prefix="/api")
     app.register_blueprint(admin_auth_bp, url_prefix="/api/admin")
     app.register_blueprint(admin_bookings_bp, url_prefix="/api/admin")
+
+    # In production the built React app is served from here too (one origin).
+    # In development FRONTEND_DIST is unset and Vite serves the frontend instead.
+    dist_dir = os.environ.get("FRONTEND_DIST")
+    if dist_dir and os.path.isdir(dist_dir):
+        register_frontend(app, os.path.abspath(dist_dir))
 
     return app
